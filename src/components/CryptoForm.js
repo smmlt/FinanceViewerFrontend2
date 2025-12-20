@@ -1,10 +1,11 @@
 "use client";
+
 import React, { useState } from "react";
 import CryptoResult from "./CryptoResult";
 
 const CryptoForm = () => {
   const [address, setAddress] = useState("");
-  const [blockchain, setBlockchain] = useState("btc");
+  const [blockchain, setBlockchain] = useState("eth");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -16,17 +17,20 @@ const CryptoForm = () => {
     setResult(null);
 
     try {
-      // Мок для тестирования
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      const data = {
-        address,
-        blockchain,
-        balance: Math.floor(Math.random() * 1000) / 100,
-        lastTx: "0x123456789abcdef",
-      };
-      setResult(data);
+      // fetch идёт на наш серверный роут proxy
+      const response = await fetch(
+        `/api/balance?currency=${blockchain.toUpperCase()}&address=${address}`
+      );
+
+      if (!response.ok) {
+        throw new Error(`Ошибка сервера: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setResult(data.result); // результат из JSON { result: 55785 }
     } catch (err) {
-      setError("Ошибка при получении данных");
+      console.error(err);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -47,7 +51,7 @@ const CryptoForm = () => {
             borderRadius: "6px",
             border: "1px solid #ccc",
             outline: "none",
-            color: "#000",          // текст черный
+            color: "#000",
             backgroundColor: "#fff",
           }}
         />
@@ -92,7 +96,7 @@ const CryptoForm = () => {
           {error}
         </p>
       )}
-      {result && <CryptoResult data={result} />}
+      {result !== null && <CryptoResult data={{ balance: result }} />}
     </div>
   );
 };

@@ -2,7 +2,7 @@
 
 import React from "react";
 import CryptoForm from "../components/CryptoForm";
-import CryptoCards from "../components/CryptoCards";
+import CryptoCards from "../components/CryptoCards"; // если используешь карточки криптовалют
 
 const Page = () => {
   return (

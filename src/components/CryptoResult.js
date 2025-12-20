@@ -9,7 +9,7 @@ const CryptoResult = ({ data }) => {
         padding: "15px",
         borderRadius: "8px",
         boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-        color: "#333",
+        color: "#222",
         wordBreak: "break-word",
       }}
     >
